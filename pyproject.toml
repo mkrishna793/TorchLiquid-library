@@ -1,0 +1,61 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "torchliquid"
+version = "0.1.0"
+description = "Production-grade Liquid Neural Networks for PyTorch"
+readme = "README.md"
+license = {text = "Apache-2.0"}
+requires-python = ">=3.10"
+authors = [
+    {name = "TorchLiquid Contributors"},
+]
+keywords = [
+    "liquid-neural-networks", "pytorch", "deep-learning",
+    "time-series", "continuous-time", "neural-ode", "ncp", "cfc",
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: Apache Software License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+    "torch>=2.0",
+    "numpy>=1.24",
+]
+
+[project.optional-dependencies]
+triton = ["triton>=2.1"]
+dev = [
+    "pytest>=7.0",
+    "pytest-cov",
+    "black",
+    "ruff",
+]
+all = ["torchliquid[triton,dev]"]
+
+[project.urls]
+Homepage = "https://github.com/torchliquid/torchliquid"
+Documentation = "https://torchliquid.readthedocs.io"
+
+[tool.setuptools.packages.find]
+include = ["torchliquid*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-v --tb=short"
+
+[tool.ruff]
+line-length = 99
+target-version = "py310"
+
+[tool.black]
+line-length = 99
+target-version = ["py310"]
